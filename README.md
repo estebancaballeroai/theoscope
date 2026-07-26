@@ -1,24 +1,20 @@
-# Théoscope / Teoscopio V1.3.1
+# Théoscope / Teoscopio — GitHub Pages (sans sous-dossiers)
 
-Dépôt prêt pour **GitHub Pages**.
+Tous les fichiers de ce paquet doivent être placés ensemble à la racine du dépôt GitHub.
 
-## Structure
+- `index.html` : version française et page d'accueil GitHub Pages
+- `es.html` : version espagnole
+- `styles-fr.css`, `app-fr.js`, `data-*-fr.js` : ressources françaises
+- `styles-es.css`, `app-es.js`, `data-*-es.js`, `translations-es.js` : ressources espagnoles
 
-- `index.html` : version française
-- `es/index.html` : version espagnole
-- `.nojekyll` : empêche le traitement Jekyll
+## Publication
 
-## Publication rapide
+1. Décompresser le ZIP.
+2. Dans GitHub, ouvrir le dépôt.
+3. Cliquer sur **Add file > Upload files**.
+4. Sélectionner tous les fichiers décompressés en une fois.
+5. Valider avec **Commit changes**.
+6. Aller dans **Settings > Pages**.
+7. Choisir **Deploy from a branch**, branche `main`, dossier `/ (root)`.
 
-1. Créez un nouveau dépôt GitHub.
-2. Importez **le contenu de ce dossier à la racine** du dépôt.
-3. Dans GitHub, ouvrez **Settings > Pages**.
-4. Dans **Build and deployment**, choisissez **Deploy from a branch**.
-5. Sélectionnez la branche `main` et le dossier `/ (root)`.
-6. Enregistrez.
-
-La version française sera publiée à l'adresse principale et la version espagnole dans `/es/`.
-
-## Données
-
-Les réponses sont stockées uniquement dans le navigateur de l'utilisateur via le stockage local. Aucun serveur ni base de données n'est requis.
+Aucun sous-dossier n'est nécessaire.

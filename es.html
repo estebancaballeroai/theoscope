@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071a34">
+  <meta name="description" content="Teoscopio, exploración teológica mediante cuestionarios, relatos, decisiones eclesiales y dilemas éticos.">
+  <title>Teoscopio V1.3.1 — Análisis teológico</title>
+  <link rel="stylesheet" href="styles-es.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <button class="brand brandButton" id="homeBrand" aria-label="Volver al inicio">
+        <span class="logo">✦</span>
+        <span>Teoscopio<small>Análisis de sensibilidad teológica</small></span>
+      </button>
+      <div class="topActions">
+        <a class="textButton langSwitch" href="index.html" lang="fr" hreflang="fr" aria-label="Ouvrir la version française">FR</a>
+        <button class="textButton" id="methodBtn">Método</button>
+        <span class="version">V1.3.1</span>
+      </div>
+    </header>
+
+    <section id="home" class="screen">
+      <div class="paper hero">
+        <div class="heroCopy">
+          <span class="eyebrow">Cuatro caminos · un mismo retrato</span>
+          <h1>Lo que cree.<br>Lo que decide.<br>Cómo discierne.</h1>
+          <p class="lead">Teoscopio no busca solamente una etiqueta confesional. Confronta sus convicciones declaradas con relatos personales, decisiones de Iglesia y dilemas humanos.</p>
+          <div class="heroActions">
+            <button id="integralBtn" class="btn primary">Comenzar el análisis integral</button>
+            <button id="profileBtn" class="btn secondary" hidden>Ver mi retrato actual</button>
+          </div>
+          <p class="fine">Cada recorrido puede realizarse por separado. Las respuestas se guardan únicamente en este navegador.</p>
+        </div>
+        <aside class="heroAside">
+          <p class="overline">Su expediente</p>
+          <div id="globalStatus" class="globalStatus"></div>
+          <div class="principle">
+            <strong>Un resultado evolutivo</strong>
+            <p>Después de un solo recorrido, el análisis sigue siendo parcial. Cada perspectiva adicional puede confirmar, matizar o poner en tensión el primer resultado.</p>
+          </div>
+        </aside>
+      </div>
+
+      <header class="sectionIntro" id="parcoursSection">
+        <div><span class="eyebrow">Elegir una entrada</span><h2>Cuatro maneras de explorar su teología</h2></div>
+        <p>Los modos no son versiones competidoras del mismo test: observan dimensiones diferentes.</p>
+      </header>
+      <div id="modeGrid" class="modeGrid"></div>
+
+      <section class="paper synthesisTeaser">
+        <div>
+          <span class="eyebrow">Análisis cruzado</span>
+          <h2>La parte más interesante comienza entre los recorridos.</h2>
+          <p>Una convicción teórica puede transformarse cuando una persona sufre, una comunidad se divide o una decisión produce consecuencias. Teoscopio describe esas diferencias sin presentarlas automáticamente como contradicciones.</p>
+        </div>
+        <div class="compareExample">
+          <p class="overline">Ejemplo de interpretación</p>
+          <strong>Autoridad eclesial</strong>
+          <p>En teoría defiende una fuerte autonomía local, pero busca más acompañamiento externo cuando la comunidad atraviesa una crisis.</p>
+        </div>
+      </section>
+    </section>
+
+    <section id="moduleIntro" class="screen hidden">
+      <div class="paper moduleIntro">
+        <article>
+          <button class="backLink" data-home>← Volver a los recorridos</button>
+          <span id="introTag" class="eyebrow"></span>
+          <h1 id="introTitle"></h1>
+          <p id="introLead" class="lead"></p>
+          <div id="introDetails" class="introDetails"></div>
+          <div id="introNotice" class="notice"></div>
+          <div class="actions">
+            <button id="startModeBtn" class="btn primary"></button>
+            <button id="modeResultBtn" class="btn secondary" hidden>Ver el análisis actual</button>
+          </div>
+        </article>
+        <aside id="introAside" class="moduleCover"></aside>
+      </div>
+    </section>
+
+    <section id="question" class="screen hidden">
+      <div class="paper workScreen">
+        <article class="workMain">
+          <button class="backLink" data-home>← Salir y guardar</button>
+          <div class="caseMeta"><span id="caseMode"></span><i></i><span id="caseMeta"></span></div>
+          <h2 id="caseTitle"></h2>
+          <div id="caseBody" class="caseBody"></div>
+          <div id="caseVoices" class="voices"></div>
+          <div class="decisionBlock">
+            <h3 id="casePrompt"></h3>
+            <p id="caseHelp" class="help"></p>
+            <div id="choices" class="choices"></div>
+            <div id="certaintyWrap" class="certainty hidden">
+              <p><strong>¿Qué grado de convicción tiene esta respuesta para usted?</strong><span>Esta indicación matiza su peso en el análisis doctrinal.</span></p>
+              <div id="certaintyChoices" class="certaintyChoices"></div>
+            </div>
+            <div class="actions decisionActions">
+              <button id="previousBtn" class="btn ghost">Pregunta anterior</button>
+              <button id="commitBtn" class="btn primary" disabled>Validar esta respuesta</button>
+            </div>
+          </div>
+        </article>
+        <aside class="workAside">
+          <p class="overline">Recorrido actual</p>
+          <h3 id="sideModeTitle"></h3>
+          <p id="sideModeText"></p>
+          <div id="sideContext" class="sideContext"></div>
+          <div class="privacyNote">Puede salir en cualquier momento. La última respuesta validada se conserva localmente.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="results" class="screen hidden">
+      <div class="paper results">
+        <button class="backLink" data-home>← Volver a los recorridos</button>
+        <header class="resultsHead">
+          <div>
+            <span class="eyebrow">Retrato teológico evolutivo</span>
+            <h1 id="profileTitle"></h1>
+            <p id="profileSummary" class="lead"></p>
+          </div>
+          <div class="reliability">
+            <span>Nivel de exploración</span>
+            <strong id="reliabilityValue"></strong>
+            <small id="reliabilityText"></small>
+          </div>
+        </header>
+
+        <nav id="resultTabs" class="tabs" aria-label="Secciones del resultado">
+          <button data-tab="overview" class="active"><span class="tabIcon" data-icon="compass"></span><span>Síntesis</span></button>
+          <button data-tab="traditions"><span class="tabIcon" data-icon="profile"></span><span>Afinidades</span></button>
+          <button data-tab="axes"><span class="tabIcon" data-icon="chart"></span><span>Ejes</span></button>
+          <button data-tab="coherence"><span class="tabIcon" data-icon="ethics"></span><span>Teoría y práctica</span></button>
+          <button data-tab="evidence"><span class="tabIcon" data-icon="church"></span><span>Sus decisiones</span></button>
+        </nav>
+
+        <div id="tab-overview" class="tabPanel">
+          <section class="portraitBanner">
+            <div class="portraitCompass" aria-hidden="true"><span>✦</span></div>
+            <div>
+              <span class="portraitKicker">Su identidad teológica en movimiento</span>
+              <h2>Un mapa para comprender sus prioridades, no una etiqueta definitiva.</h2>
+              <p id="portraitEditorial"></p>
+            </div>
+          </section>
+
+          <div class="resultVisualGrid">
+            <section class="radarCard">
+              <header class="visualCardHead">
+                <div><span class="miniKicker">Visión general</span><h3>Las ocho dimensiones de su sensibilidad</h3></div>
+                <span class="chartBadge">Gráfico radar</span>
+              </header>
+              <div id="radarChart" class="radarChart" role="img" aria-label="Gráfico radar de su perfil teológico"></div>
+              <p class="chartNote">El radar sintetiza orientaciones derivadas de sus respuestas. No mide la calidad de su fe ni una ortodoxia superior.</p>
+            </section>
+
+            <aside class="profileReadingCard">
+              <span class="miniKicker">Lectura inmediata</span>
+              <h3>Lo que más estructura su perfil</h3>
+              <div id="strengths" class="strengths"></div>
+              <div id="profileUncertainty" class="profileUncertainty"></div>
+            </aside>
+          </div>
+
+          <div class="overviewSplit">
+            <section class="resultCard affinityOverview">
+              <header class="visualCardHead"><div><span class="miniKicker">Proximidades</span><h3>Sus principales afinidades</h3></div><button class="inlineTabLink" data-open-tab="traditions">Ver todo</button></header>
+              <div id="overviewAffinities" class="overviewAffinities"></div>
+            </section>
+            <section class="resultCard coherenceOverview">
+              <header class="visualCardHead"><div><span class="miniKicker">Análisis cruzado</span><h3>Teoría y decisiones concretas</h3></div><button class="inlineTabLink" data-open-tab="coherence">Detalle</button></header>
+              <div id="overviewCoherence" class="overviewCoherence"></div>
+            </section>
+          </div>
+
+          <section class="resultCard wide convictionsSection">
+            <header class="visualCardHead"><div><span class="miniKicker">Síntesis editorial</span><h3>Sus convicciones más estructurantes</h3></div></header>
+            <div id="insights" class="insights graphicalInsights"></div>
+          </section>
+
+          <div class="overviewSplit lowerOverview">
+            <section class="resultCard"><h3>Recorridos considerados</h3><div id="completedModes" class="completedModes"></div></section>
+            <section class="resultCard"><h3>Cuestiones aún abiertas</h3><div id="missingAreas" class="missingAreas"></div></section>
+          </div>
+
+          <section class="shareResultCard">
+            <div class="shareResultCopy">
+              <span class="miniKicker">Tarjeta para compartir</span>
+              <h3>Su retrato en una imagen concisa</h3>
+              <p>Una síntesis visual reúne su formulación general, sus cuatro dimensiones dominantes y sus principales afinidades.</p>
+            </div>
+            <div id="sharePreview" class="sharePreview" aria-label="Vista previa de la tarjeta para compartir"></div>
+          </section>
+        </div>
+        <div id="tab-traditions" class="tabPanel hidden"><section class="resultCard"><h3>Proximidades con familias cristianas</h3><p class="resultIntro">Los porcentajes son independientes y no suman 100 %. Expresan la proximidad de su perfil con modelos simplificados.</p><div id="traditions" class="scoreList"></div></section></div>
+        <div id="tab-axes" class="tabPanel hidden"><section class="resultCard"><h3>Su mapa teológico</h3><div id="axes" class="axisList"></div></section></div>
+        <div id="tab-coherence" class="tabPanel hidden"><section class="resultCard"><h3>Comparación de los caminos</h3><p class="resultIntro">Esta lectura aparece cuando varios recorridos han abordado suficientemente un mismo tema.</p><div id="coherence" class="coherenceList"></div></section></div>
+        <div id="tab-evidence" class="tabPanel hidden"><section class="resultCard"><h3>Decisiones especialmente significativas</h3><div id="evidence" class="evidenceGrid"></div></section></div>
+
+        <div class="disclaimer">Teoscopio es una herramienta exploratoria y pedagógica. No determina la verdad de una postura, la calidad de la fe ni la pertenencia real a una Iglesia. Las tradiciones están necesariamente simplificadas en este prototipo.</div>
+        <div class="actions">
+          <button id="copyBtn" class="btn primary">Copiar el resumen</button>
+          <button id="continueAnalysisBtn" class="btn secondary">Continuar el análisis</button>
+          <button id="resetBtn" class="btn dangerGhost">Borrar todas mis respuestas</button>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="profile" class="screen hidden">
+      <div class="paper profileScreen">
+        <header class="profileHero">
+          <div class="profileAvatar" aria-hidden="true">✦</div>
+          <div>
+            <span class="eyebrow">Mi expediente Teoscopio</span>
+            <h1>Su recorrido de exploración</h1>
+            <p class="lead">Consulte los recorridos iniciados, la profundidad actual del análisis y los accesos rápidos a sus resultados.</p>
+          </div>
+        </header>
+        <div class="profileGrid">
+          <section class="profilePanel">
+            <div class="sectionTitleWithIcon"><span class="sectionIcon" data-icon="progress"></span><div><span class="miniKicker">Progreso</span><h2>Estado de su expediente</h2></div></div>
+            <div id="profileStats" class="profileStats"></div>
+          </section>
+          <section class="profilePanel">
+            <div class="sectionTitleWithIcon"><span class="sectionIcon" data-icon="paths"></span><div><span class="miniKicker">Recorridos</span><h2>Sus cuatro caminos</h2></div></div>
+            <div id="profileModes" class="profileModes"></div>
+          </section>
+        </div>
+        <section class="profilePanel profileActionsPanel">
+          <div class="sectionTitleWithIcon"><span class="sectionIcon" data-icon="shield"></span><div><span class="miniKicker">Datos locales</span><h2>Privacidad y gestión</h2></div></div>
+          <p>Sus respuestas permanecen en este navegador. No se necesita ninguna cuenta y no se envía ningún dato en línea.</p>
+          <div class="actions">
+            <button id="profileResultsBtn" class="btn primary">Ver mi retrato</button>
+            <button id="profileResumeBtn" class="btn secondary">Retomar un recorrido</button>
+            <button id="profileResetBtn" class="btn dangerGhost">Borrar mis respuestas</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <nav class="appDock" id="appDock" aria-label="Navegación principal">
+      <button class="dockItem active" data-dock="home" aria-label="Inicio">
+        <span class="dockIcon" data-icon="home"></span><span>Inicio</span>
+      </button>
+      <button class="dockItem" data-dock="paths" aria-label="Recorridos">
+        <span class="dockIcon" data-icon="paths"></span><span>Recorridos</span>
+      </button>
+      <button class="dockItem" data-dock="results" aria-label="Resultados">
+        <span class="dockIcon" data-icon="chart"></span><span>Resultados</span>
+      </button>
+      <button class="dockItem" data-dock="profile" aria-label="Perfil">
+        <span class="dockIcon" data-icon="profile"></span><span>Perfil</span>
+      </button>
+    </nav>
+
+    <div id="appToast" class="appToast hidden" role="status" aria-live="polite"></div>
+
+    <div id="modal" class="modalWrap hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <h2 id="modalTitle">¿Cómo funciona Teoscopio V1.3.1?</h2>
+        <p>El motor conserva por separado las respuestas de cada recorrido y luego las compara en diez ejes.</p>
+        <ul>
+          <li><strong>Convicciones:</strong> lo que afirma explícitamente, con su grado de certeza.</li>
+          <li><strong>Camino personal:</strong> su comprensión de Dios, la duda, el sufrimiento y la experiencia espiritual.</li>
+          <li><strong>Iglesia en decisión:</strong> su teología aplicada al gobierno, los sacramentos, los ministerios y las crisis.</li>
+          <li><strong>Fe y dilemas:</strong> su forma de articular principios, consecuencias, conciencia y acompañamiento.</li>
+        </ul>
+        <p>Una diferencia entre dos modos no es automáticamente una incoherencia. Puede reflejar un matiz, una prudencia contextual o una convicción aún en construcción.</p>
+        <button id="closeModal" class="btn primary">Cerrar</button>
+      </div>
+    </div>
+
+    <p class="footer">Teoscopio V1.3.1 · Aplicación web local, seria y experimental</p>
+  </main>
+  <script src="data-church-es.js"></script>
+  <script src="data-modules-es.js"></script>
+  <script src="translations-es.js"></script>
+  <script src="app-es.js"></script>
+</body>
+</html>
